@@ -11,6 +11,8 @@ To compute the semantics of the ASP modules, the [DLV](https://www.dlvsystem.it/
 
 The project was realized in the context of the *Artificial Intelligence* course during the bachelor's degree in Computer Science.
 
+![Human-Machine Gameplay](./figures/gameplay.png "Human-Machine Gameplay")
+
 
 ### Usage
 Once cloned the git repository, the project can directly be built and run via Maven.
