@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.paint.*?>
+<?import javafx.scene.chart.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.scene.effect.*?>
+<?import java.net.*?>
+<?import javafx.scene.*?>
+<?import javafx.scene.canvas.*?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.control.*?>
+<?import java.lang.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.layout.AnchorPane?>
+
+<AnchorPane maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" onKeyPressed="#onKeyPressed" prefHeight="1019.0" prefWidth="2884.0" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.unical.mat.chesscake.gui.application.MainWindow">
+   <children>
+      <VBox prefHeight="200.0" prefWidth="100.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+         <children>
+            <MenuBar prefHeight="32.0" prefWidth="1559.0">
+              <menus>
+                <Menu mnemonicParsing="false" text="Match">
+                     <items>
+                        <Menu mnemonicParsing="false" text="New          ">
+                          <items>
+                            <MenuItem mnemonicParsing="false" onAction="#onNewHumanVsHumanMatch" text="Human vs Human match" />
+                              <MenuItem mnemonicParsing="false" onAction="#onNewHumanVsMachineMatch" text="Human vs Machine match" />
+                              <MenuItem mnemonicParsing="false" onAction="#onNewMachineVsMachineMatch" text="Machine vs Machine match" />
+                          </items>
+                        </Menu>
+                     </items>
+                </Menu>
+                  <Menu mnemonicParsing="false" text="Board">
+                    <items>
+                      <MenuItem mnemonicParsing="false" onAction="#onChessboardFlip" text="Flip          " />
+                    </items>
+                  </Menu>
+                <Menu mnemonicParsing="false" text="Edit">
+                  <items>
+                    <MenuItem mnemonicParsing="false" text="Delete" />
+                  </items>
+                </Menu>
+                <Menu mnemonicParsing="false" text="Help">
+                  <items>
+                    <MenuItem mnemonicParsing="false" text="About" />
+                  </items>
+                </Menu>
+              </menus>
+            </MenuBar>
+            <SplitPane dividerPositions="0.7373351839000694" minHeight="-Infinity" minWidth="-Infinity" prefHeight="988.0" prefWidth="1559.0">
+              <items>
+                <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="160.0" prefWidth="100.0">
+                     <children>
+                        <SplitPane dividerPositions="0.8475609756097561" orientation="VERTICAL" prefHeight="217.0" prefWidth="173.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+                          <items>
+                            <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="100.0" prefWidth="160.0">
+                                 <children>
+                                    <BorderPane id="background_pane" prefHeight="200.0" prefWidth="200.0" stylesheets="@Styles.css" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+                                       <center>
+                                          <Canvas fx:id="chessboardCanvas" cache="true" height="730.0" onMouseDragged="#onMouseMoved" onMousePressed="#onMousePressed" onMouseReleased="#onMouseReleased" width="730.0" BorderPane.alignment="CENTER">
+                                             <cursor>
+                                                <Cursor fx:constant="OPEN_HAND" />
+                                             </cursor></Canvas>
+                                       </center>
+                                    </BorderPane>
+                                 </children>
+                              </AnchorPane>
+                            <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="100.0" prefWidth="160.0" style="-fx-background-color: #FFFFFF;">
+                                 <children>
+                                    <BorderPane prefHeight="135.0" prefWidth="2119.0" AnchorPane.bottomAnchor="11.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+                                       <center>
+                                          <Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="144.0" prefWidth="274.0" BorderPane.alignment="CENTER">
+                                             <children>
+                                                <Button id="background_suggestion_button" focusTraversable="false" layoutX="18.0" layoutY="15.0" mnemonicParsing="false" onAction="#onSuggestion" prefHeight="50.0" prefWidth="70.0" stylesheets="@Styles.css">
+                                                   <cursor>
+                                                      <Cursor fx:constant="HAND" />
+                                                   </cursor>
+                                                </Button>
+                                                <Button id="background_undo_button" focusTraversable="false" layoutX="102.0" layoutY="15.0" mnemonicParsing="false" onAction="#onUndo" prefHeight="50.0" prefWidth="70.0" stylesheets="@Styles.css">
+                                                   <cursor>
+                                                      <Cursor fx:constant="HAND" />
+                                                   </cursor>
+                                                </Button>
+                                                <Button id="background_redo_button" focusTraversable="false" layoutX="187.0" layoutY="15.0" mnemonicParsing="false" onAction="#onRedo" prefHeight="50.0" prefWidth="70.0" stylesheets="@Styles.css">
+                                                   <cursor>
+                                                      <Cursor fx:constant="HAND" />
+                                                   </cursor>
+                                                </Button>
+                                             </children>
+                                          </Pane>
+                                       </center>
+                                    </BorderPane>
+                                 </children></AnchorPane>
+                          </items>
+                        </SplitPane>
+                     </children>
+                  </AnchorPane>
+                <AnchorPane maxWidth="1.7976931348623157E308" minHeight="-Infinity" minWidth="-Infinity" prefHeight="986.0" prefWidth="592.0" stylesheets="@dark-theme.css">
+                     <children>
+                        <TitledPane prefHeight="373.0" prefWidth="323.0" text="Safe Moves Deep Search">
+                           <content>
+                              <AnchorPane prefHeight="349.0" prefWidth="321.0">
+                                 <children>
+                                    <Label layoutX="21.0" layoutY="93.0" text="Search depth" />
+                                    <Slider fx:id="sldSafeMovesSearchDepth" blockIncrement="1.0" layoutX="120.0" layoutY="95.0" majorTickUnit="1.0" max="8.0" min="1.0" minorTickCount="0" prefHeight="45.0" prefWidth="177.0" showTickLabels="true" showTickMarks="true" snapToTicks="true" value="4.0">
+                                       <cursor>
+                                          <Cursor fx:constant="HAND" />
+                                       </cursor>
+                                    </Slider>
+                                    <CheckBox fx:id="cbDeepSearchReduction" layoutX="22.0" layoutY="52.0" mnemonicParsing="false" text="Deep Search Reduction (DSR)" />
+                                    <CheckBox fx:id="cbFindSafeMoves" layoutX="21.0" layoutY="18.0" mnemonicParsing="false" selected="true" text="Find safe moves" />
+                                    <Label layoutX="22.0" layoutY="169.0" text="Static evaluations:" />
+                                    <Separator layoutX="22.0" layoutY="153.0" prefHeight="3.0" prefWidth="270.0" />
+                                    <Label layoutX="22.0" layoutY="227.0" text="Reachable score:" />
+                                    <Label layoutX="22.0" layoutY="255.0" text="Checkmate:" />
+                                    <Label fx:id="lblSafeMovesStaticEvaluations" alignment="CENTER_RIGHT" layoutX="171.0" layoutY="169.0" prefHeight="21.0" prefWidth="124.0" text="---" textAlignment="RIGHT" />
+                                    <Label fx:id="lblSafeMovesReachableScore" alignment="CENTER_RIGHT" layoutX="171.0" layoutY="227.0" prefHeight="21.0" prefWidth="124.0" text="---" textAlignment="RIGHT" />
+                                    <Label fx:id="lblSafeMovesCheckmate" alignment="CENTER_RIGHT" layoutX="156.0" layoutY="255.0" prefHeight="21.0" prefWidth="138.0" text="---" textAlignment="RIGHT" />
+                                    <Label layoutX="22.0" layoutY="198.0" text="Safe moves:" />
+                                    <Label fx:id="lblSafeMoves" alignment="CENTER_RIGHT" layoutX="177.0" layoutY="198.0" prefHeight="21.0" prefWidth="117.0" text="---" textAlignment="RIGHT" />
+                                 </children>
+                              </AnchorPane>
+                           </content>
+                        </TitledPane>
+                        <TitledPane layoutY="372.0" prefHeight="382.0" prefWidth="323.0" text="Match Deep Search">
+                           <content>
+                              <AnchorPane prefHeight="346.0" prefWidth="321.0">
+                                 <children>
+                                    <CheckBox fx:id="cbOptimizedMatchDeepSearch" layoutX="25.0" layoutY="23.0" mnemonicParsing="false" text="Optimized Search" />
+                                    <CheckBox fx:id="cbSafeMovesPruning" layoutX="25.0" layoutY="62.0" mnemonicParsing="false" text="Safe moves pruning" />
+                                    <Label layoutX="25.0" layoutY="143.0" text="Search depth" />
+                                    <Slider fx:id="sldMatchcSearchDepth" blockIncrement="1.0" layoutX="127.0" layoutY="145.0" majorTickUnit="1.0" max="4.0" min="1.0" minorTickCount="0" prefHeight="45.0" prefWidth="167.0" showTickLabels="true" showTickMarks="true" snapToTicks="true" value="2.0">
+                                       <cursor>
+                                          <Cursor fx:constant="HAND" />
+                                       </cursor>
+                                    </Slider>
+                                    <CheckBox fx:id="cbGreedyMovesPruning" layoutX="25.0" layoutY="101.0" mnemonicParsing="false" selected="true" text="Greedy moves pruning" />
+                                 </children>
+                              </AnchorPane>
+                           </content>
+                        </TitledPane>
+                        <TitledPane layoutY="754.0" prefHeight="226.0" prefWidth="753.0" text="Agent's Reasoning Statements" AnchorPane.bottomAnchor="6.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="754.0">
+                           <content>
+                              <AnchorPane prefHeight="200.0" prefWidth="200.0">
+                                 <children>
+                                    <ListView fx:id="lstwReasoningStatementsFxml" layoutX="14.0" layoutY="14.0" onMousePressed="#onReasoningStatementsLstClick" prefHeight="353.0" prefWidth="371.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0" />
+                                 </children>
+                              </AnchorPane>
+                           </content>
+                        </TitledPane>
+                        <TitledPane layoutX="323.0" layoutY="518.0" prefHeight="236.0" prefWidth="430.0" text="Match" AnchorPane.leftAnchor="323.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="518.0">
+                          <content>
+                            <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
+                                 <children>
+                                    <ListView fx:id="lstwMatchHistoryFxml" layoutX="25.0" layoutY="14.0" prefHeight="200.0" prefWidth="200.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0" />
+                                 </children></AnchorPane>
+                          </content>
+                        </TitledPane>
+                        <TitledPane layoutX="323.0" prefHeight="518.0" prefWidth="430.0" text="AI Personality" AnchorPane.bottomAnchor="468.0" AnchorPane.leftAnchor="323.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+                           <content>
+                              <AnchorPane prefHeight="378.0" prefWidth="428.0">
+                                 <children>
+                                    <SplitPane dividerPositions="0.6391304347826087" orientation="VERTICAL" prefHeight="302.0" prefWidth="397.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+                                      <items>
+                                        <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="100.0" prefWidth="160.0">
+                                             <children>
+                                                <AreaChart fx:id="chrtPersonalities" layoutX="-106.0" layoutY="-116.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+                                                  <xAxis>
+                                                    <CategoryAxis endMargin="0.0" gapStartAndEnd="false" label="match play" prefHeight="23.0" prefWidth="339.0" side="BOTTOM" startMargin="0.0" tickLabelGap="1.0" tickLabelsVisible="false" tickLength="1.0" tickMarkVisible="false" fx:id="xAxis" />
+                                                  </xAxis>
+                                                  <yAxis>
+                                                    <NumberAxis fx:id="yAxis" autoRanging="false" label="priority" minorTickLength="1.0" side="LEFT" tickLabelGap="1.0" tickLength="1.0" tickUnit="1.0" upperBound="4.0" />
+                                                  </yAxis>
+                                                </AreaChart>
+                                             </children>
+                                          </AnchorPane>
+                                        <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="183.0" prefWidth="331.0">
+                                             <children>
+                                                <Label layoutX="31.0" layoutY="16.0" text="Attack" textFill="#b90000">
+                                                   <font>
+                                                      <Font name="System Bold" size="15.0" />
+                                                   </font>
+                                                </Label>
+                                                <Label layoutX="32.0" layoutY="49.0" text="Tactic" textFill="#fc9701">
+                                                   <font>
+                                                      <Font name="System Bold" size="15.0" />
+                                                   </font>
+                                                </Label>
+                                                <Label layoutX="33.0" layoutY="79.0" text="Strategy" textFill="#12a805">
+                                                   <font>
+                                                      <Font name="System Bold" size="15.0" />
+                                                   </font>
+                                                </Label>
+                                                <Slider fx:id="sldAttack" blockIncrement="1.0" layoutX="157.0" layoutY="18.0" majorTickUnit="1.0" max="3.0" min="1.0" minorTickCount="0" prefHeight="28.0" prefWidth="225.0" showTickMarks="true" snapToTicks="true" value="1.0" />
+                                                <Slider fx:id="sldTactic" blockIncrement="1.0" layoutX="157.0" layoutY="51.0" majorTickUnit="1.0" max="3.0" min="1.0" minorTickCount="0" prefHeight="28.0" prefWidth="224.0" showTickMarks="true" snapToTicks="true" value="3.0" />
+                                                <Slider fx:id="sldStrategy" blockIncrement="1.0" layoutX="157.0" layoutY="81.0" majorTickUnit="1.0" max="3.0" min="1.0" minorTickCount="0" prefHeight="45.0" prefWidth="220.0" showTickLabels="true" showTickMarks="true" snapToTicks="true" value="2.0" />
+                                                <Label layoutX="110.0" layoutY="127.0" text="Priorities low-medium-high" textFill="#00000074" />
+                                             </children>
+                                          </AnchorPane>
+                                      </items>
+                                    </SplitPane>
+                                 </children>
+                              </AnchorPane>
+                           </content>
+                        </TitledPane>
+                     </children></AnchorPane>
+              </items>
+            </SplitPane>
+         </children>
+      </VBox>
+   </children>
+</AnchorPane>

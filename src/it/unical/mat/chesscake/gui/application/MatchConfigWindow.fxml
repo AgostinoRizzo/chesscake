@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.*?>
+<?import javafx.scene.paint.*?>
+<?import javafx.scene.text.*?>
+<?import java.lang.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.layout.AnchorPane?>
+
+<AnchorPane maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="287.0" prefWidth="407.0" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.unical.mat.chesscake.gui.application.MatchConfigWindow">
+   <children>
+      <Label layoutX="43.0" layoutY="47.0" text="Coach Mode">
+         <font>
+            <Font name="System Bold" size="15.0" />
+         </font>
+      </Label>
+      <Label layoutX="43.0" layoutY="98.0" text="Human Player">
+         <font>
+            <Font name="System Bold" size="15.0" />
+         </font>
+      </Label>
+      <Slider fx:id="humanPlayerSwitch" blockIncrement="1.0" layoutX="260.0" layoutY="100.0" majorTickUnit="10.0" max="1.0" minorTickCount="10" prefHeight="18.0" prefWidth="36.0" snapToTicks="true" value="1.0">
+         <cursor>
+            <Cursor fx:constant="HAND" />
+         </cursor>
+      </Slider>
+      <Label layoutX="220.0" layoutY="99.0" text="Black" textFill="#828282" />
+      <Label layoutX="314.0" layoutY="98.0" text="White" textFill="#828282" />
+      <Label layoutX="330.0" layoutY="48.0" text="On" textFill="#828282" />
+      <Label layoutX="246.0" layoutY="48.0" text="Off" textFill="#828282" />
+      <Slider blockIncrement="1.0" layoutX="273.0" layoutY="49.0" majorTickUnit="10.0" max="1.0" minorTickCount="10" prefHeight="18.0" prefWidth="20.0" snapToTicks="true">
+         <cursor>
+            <Cursor fx:constant="HAND" />
+         </cursor>
+      </Slider>
+      <Button fx:id="btnPlay" defaultButton="true" layoutX="43.0" layoutY="204.0" mnemonicParsing="false" onAction="#onPlay" prefHeight="44.0" prefWidth="143.0" text="Play" />
+      <Button fx:id="btnCancel" cancelButton="true" layoutX="220.0" layoutY="204.0" mnemonicParsing="false" onAction="#onCancel" prefHeight="44.0" prefWidth="143.0" text="Cancel" />
+   </children>
+</AnchorPane>

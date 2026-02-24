@@ -1,0 +1,34 @@
+#background_pane
+{
+	-fx-background-image: url("../../../../../../res/drawable/main_window_background.jpg");
+}
+
+#background_suggestion_button
+{
+	-fx-background-image: url("../../../../../../res/drawable/suggestion.png");
+	-fx-background-color: #FFFFFF;
+	-fx-background-radius: 10;
+	-fx-border-radius: 10;
+	-fx-border-width: 2;
+	-fx-border-color: #CCCCCC;
+}
+
+#background_undo_button
+{
+	-fx-background-image: url("../../../../../../res/drawable/undo.png");
+	-fx-background-color: #EEEEEE;
+	-fx-background-radius: 10;
+	-fx-border-radius: 10;
+	-fx-border-width: 2;
+	-fx-border-color: #CCCCCC;
+}
+
+#background_redo_button
+{
+	-fx-background-image: url("../../../../../../res/drawable/redo.png");
+	-fx-background-color: #EEEEEE;
+	-fx-background-radius: 10;
+	-fx-border-radius: 10;
+	-fx-border-width: 2;
+	-fx-border-color: #CCCCCC;
+}
